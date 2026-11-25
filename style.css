@@ -1,0 +1,38 @@
+:root {
+    --vn-width: 33vw;
+    --vn-fade: 500ms;
+}
+
+#vn-image-panel {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: var(--vn-width);
+    display: none;
+    z-index: 1;
+    pointer-events: none;
+}
+
+#vn-image-panel.vn-visible {
+    display: block;
+}
+
+#vn-image-panel .vn-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+    opacity: 0;
+    transition: opacity var(--vn-fade) ease;
+}
+
+#vn-image-panel .vn-img.vn-in {
+    opacity: 1;
+}
+
+@media (max-width: 1000px) {
+    #vn-image-panel { display: none !important; }
+}
